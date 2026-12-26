@@ -251,6 +251,7 @@ textarea{border:0!important;min-height:176px;resize:vertical;line-height:42px;pa
 #palco{flex:1;min-height:0;position:relative;overflow:hidden}
 #mesa{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block;cursor:grab}#mesa.pega{cursor:grabbing}
 .ferramentas{justify-content:center;gap:18px}
+.soVer{justify-content:center;padding:0 10px;box-shadow:inset 0 1px 0 #fff3}#bSemMontar{color:#fdf3e1;min-height:44px;margin:0;padding:4px 18px;font-size:17px}
 #dica{position:absolute;left:50%;top:14px;transform:translateX(-50%) rotate(-.4deg);padding:12px 20px;font-size:17px;line-height:1.3;width:max-content;max-width:calc(100% - 24px);text-align:center;pointer-events:none}
 
 #fim{position:absolute;inset:0;z-index:6;overflow:auto;-webkit-overflow-scrolling:touch;animation:entra .7s}
@@ -411,7 +412,7 @@ dialog .pilha{margin-top:22px;padding-bottom:6px}
       <div class="bolha papel"><div class="cena" id="bolhaCena"></div><p id="bolhaTxt"></p></div>
       <div class="papel guarda" id="envio" hidden><p id="envioTxt" tabindex="-1"></p>
         <div class="pilha"><button class="btn forte" id="bCriaLink"></button></div>
-        <div class="pilha" id="envioPronto" hidden><button class="btn forte" id="bPartilha" data-t="compartilhar"></button><a class="btn papel" id="aZap" target="_blank" rel="noopener noreferrer"><span data-t="zapLink"></span></a><button class="btn papel" id="bCopiaLink"></button><input id="cLink" readonly data-ta="linkAria"></div>
+        <div class="pilha" id="envioPronto" hidden><button class="btn forte" id="bPartilha" data-t="compartilhar"></button><a class="btn papel" id="aZap" target="_blank" rel="noopener noreferrer"><span data-t="zapLink"></span></a><button class="btn papel" id="bCopiaLink"></button><input id="cLink" readonly data-ta="linkAria"><button class="btn papel" id="bOutraPessoa"></button></div>
         <p class="erro" id="envioErro" role="status"></p></div>
       <p class="nota papel" id="notaEnvio"><b data-t="notaB"></b><span data-t="nota"></span></p>
       <button class="btn papel" id="bZap" aria-disabled="true" data-t="zap"></button>
@@ -459,6 +460,7 @@ dialog .pilha{margin-top:22px;padding-bottom:6px}
   <section id="jogo" hidden data-ta="mesaAria">
     <div class="barra"><button class="fer" id="bSairJ"></button><div class="placar"><span id="conta" aria-live="polite"></span><span id="tempo"></span></div><button class="fer"><span class="disco bsomI"></span></button></div>
     <div id="palco"><canvas id="mesa" role="application" data-ta="mesaApp"></canvas><div id="dica" class="papel" hidden></div></div>
+    <div class="barra soVer"><button class="txt" id="bSemMontar"></button></div>
     <div class="barra ferramentas"><button class="fer" id="bRef"></button><button class="fer" id="bArrumar"></button><button class="fer" id="bMenos"></button><button class="fer" id="bMais"></button></div>
   </section>
   <section id="fim" hidden>
@@ -671,7 +673,7 @@ toque:'Toque no presente para abrir',pular:'Pular a abertura',mesaAria:'Mesa de 
 comoFica:'Como vai ficar',fotoCompleta:'A foto completa',fundoMesa:'Deixar a foto clarinha no fundo da mesa',voltarMontar:'Voltar a montar',tirarFoto:'Tirar a foto',cancelar:'Cancelar',entendi:'Entendi',outroP:'Fazer outro presente?',outroT:'A foto, os nomes e o recado deste aqui serão apagados deste aparelho.',ficar:'Ficar com este',apagar:'Apagar e começar outro',
 fotoRecortada:'A foto escolhida, recortada em peças',fotoAqui:'A sua foto vai aparecer aqui, já em peças',fotoErro:'Não consegui abrir esta foto',fotoErroT:'Tente outra foto, ou um print dela. Fotos comuns (JPG ou PNG) funcionam.',camErro:'Não consegui abrir a câmera',camErroT:'Veja se ela está ligada, se outro programa não está usando e se o navegador tem permissão. Ou use "Escolher da galeria".',
 pecasAria:(n,t)=>n+' peças, '+t,ritmo:['rapidinho','na medida','desafio'],mensagem:(p,d)=>p+', chegou um presente de '+d+' para você. Toque para abrir!',foto:'Foto',suaFoto:'Sua foto',ocasiao:'Ocasião',recadoPara:p=>'Recado para '+p,pecasPapel:'Peças e papel',pecasPapelT:(n,v)=>n+' peças, papel '+v,mudar:'Mudar',mudarAria:r=>'Mudar: '+r,
-salvarMudanca:'Salvar a mudança',segue:{ocasiao:'Escolher a foto',foto:'Fechar a caixa',recado:'Cortar as peças',pecas:'Ver como vai chegar'},faltaPara:'Escreva o nome de quem vai receber.',faltaDe:'Escreva o seu nome, para a pessoa saber de quem veio.',passo:n=>'Passo '+n+' de 5',varal:['Ocasião','Foto','Etiqueta','Peças','Pronto'],
+salvarMudanca:'Salvar a mudança',segue:{ocasiao:'Escolher a foto',foto:'Fechar a caixa',recado:'Cortar as peças',pecas:'Deixar pronto para enviar'},outraPessoa:'Mandar para outra pessoa',semMontar:'Ver sem montar',montarAgora:'Montar o quebra-cabeça',montarDeNovo:'Montar de novo',faltaPara:'Escreva o nome de quem vai receber.',faltaDe:'Escreva o seu nome, para a pessoa saber de quem veio.',passo:n=>'Passo '+n+' de 5',varal:['Ocasião','Foto','Etiqueta','Peças','Pronto'],
 abrirAria:(d,p)=>'Abrir o presente de '+d+' para '+p,dica:'Arraste as peças para o quadro claro.',dicaZoom:' Para ver de perto, toque em Aumentar.',placar:(a,b)=>a+' de '+b,montou:(n,t)=>'Você montou '+n+' peças em '+t+'.',somNao:'Desligar o som',somSim:'Ligar o som',
 tirarAgora:'Tirar foto agora',galeria:'Escolher da galeria',outrasMsg:'Ver outras mensagens',escreverMinha:'Escrever a minha',letras:n=>n+' de 240 letras',naoEnvia:'Ainda não dá para enviar',naoEnviaT:'Este é um modelo para testar. Falta ligar o app a um servidor que guarda o presente e cria o link. Nada foi enviado.',criarLink:'Criar o link do presente',criandoLink:'Criando o link…',compartilhar:'Compartilhar',zapLink:'Mandar no WhatsApp',copiarLink:'Copiar o link',linkCopiado:'Link copiado',copieAqui:'Selecione o link aqui embaixo e copie',linkAria:'Link do presente',notaPronta:'Com uma imagem do próprio app, o envio já funciona.',
 envioDireto:'O presente cabe inteiro no link. Quem tiver o link consegue abrir.',envioGuarda:n=>'A sua foto vai trancada para a nossa guarda, e só abre com o link. Quem tiver o link consegue abrir. Depois de '+n+' dias, ela some.',privadoGuarda:'A sua foto só sai deste aparelho quando você cria o link. Ela vai trancada, e só abre com ele.',
@@ -753,7 +755,7 @@ toque:'Tap the gift to open it',pular:'Skip the opening',mesaAria:'Puzzle table'
 comoFica:'How it will look',fotoCompleta:'The full photo',fundoMesa:'Show a faint photo on the table',voltarMontar:'Back to the puzzle',tirarFoto:'Take the photo',cancelar:'Cancel',entendi:'Got it',outroP:'Make another gift?',outroT:'The photo, names and message in this one will be erased from this device.',ficar:'Keep this one',apagar:'Erase and start over',
 fotoRecortada:'The photo you chose, cut into pieces',fotoAqui:'Your photo will show up here, already in pieces',fotoErro:'I could not open this photo',fotoErroT:'Try another photo, or a screenshot of it. Regular photos (JPG or PNG) work.',camErro:'I could not open the camera',camErroT:'Check that it is on, that no other program is using it and that your browser has permission. Or use "Choose from gallery".',
 pecasAria:(n,t)=>n+' pieces, '+t,ritmo:['quick','just right','challenge'],mensagem:(p,d)=>p+', a gift from '+d+' just arrived for you. Tap to open!',foto:'Photo',suaFoto:'Your photo',ocasiao:'Occasion',recadoPara:p=>'Message for '+p,pecasPapel:'Pieces and paper',pecasPapelT:(n,v)=>n+' pieces, '+v+' paper',mudar:'Change',mudarAria:r=>'Change: '+r,
-salvarMudanca:'Save the change',segue:{ocasiao:'Pick the photo',foto:'Close the box',recado:'Cut the pieces',pecas:'See how it arrives'},faltaPara:'Write the name of the person who will receive it.',faltaDe:'Write your name, so they know who it is from.',passo:n=>'Step '+n+' of 5',varal:['Occasion','Photo','Tag','Pieces','Ready'],
+salvarMudanca:'Save the change',segue:{ocasiao:'Pick the photo',foto:'Close the box',recado:'Cut the pieces',pecas:'Get it ready to send'},outraPessoa:'Send to someone else',semMontar:'Skip the puzzle',montarAgora:'Do the puzzle',montarDeNovo:'Do it again',faltaPara:'Write the name of the person who will receive it.',faltaDe:'Write your name, so they know who it is from.',passo:n=>'Step '+n+' of 5',varal:['Occasion','Photo','Tag','Pieces','Ready'],
 abrirAria:(d,p)=>'Open the gift from '+d+' to '+p,dica:'Drag the pieces onto the light board.',dicaZoom:' To see up close, tap Zoom in.',placar:(a,b)=>a+' of '+b,montou:(n,t)=>'You put '+n+' pieces together in '+t+'.',somNao:'Turn sound off',somSim:'Turn sound on',
 tirarAgora:'Take a photo now',galeria:'Choose from gallery',outrasMsg:'See other messages',escreverMinha:'Write my own',letras:n=>n+' of 240 characters',naoEnvia:'Sending is not available yet',naoEnviaT:'This is a test version. The app still needs to be connected to a server that stores the gift and creates the link. Nothing was sent.',criarLink:'Create the gift link',criandoLink:'Creating the link…',compartilhar:'Share',zapLink:'Send on WhatsApp',copiarLink:'Copy the link',linkCopiado:'Link copied',copieAqui:'Select the link below and copy it',linkAria:'Gift link',notaPronta:'With one of the pictures from the app, sending already works.',
 envioDireto:'The whole gift fits inside the link. Anyone with the link can open it.',envioGuarda:n=>'Your photo is locked before it goes to our storage, and only the link opens it. Anyone with the link can open it. After '+n+' days, it is gone.',privadoGuarda:'Your photo only leaves this device when you create the link. It is locked first, and only the link opens it.',
@@ -1662,6 +1664,8 @@ function pintarEnvio(){
   $('bPartilha').hidden=!navigator.share;$('bPartilha').onclick=()=>navigator.share({text:x,url:l.link}).catch(()=>{});
   $('bCopiaLink').onclick=async()=>{const c=await copia(l.link);$('bCopiaLink').textContent=c?FALA.linkCopiado:FALA.copieAqui;if(!c){$('cLink').focus();$('cLink').select()}};
 }
+$('bSemMontar').textContent=FALA.semMontar;$('bSemMontar').onclick=()=>{if(!J||J.fim)return;J.queda=J.altos=J.pouso=null;arrasto=pinca=null;dedos.clear();J.pulou=true;J.grupos.filter(g=>!g.fixo).forEach(fixar);terminar()}; // montar e opcional
+$('bOutraPessoa').textContent=FALA.outraPessoa;$('bOutraPessoa').onclick=async()=>{await fila;S.id='';S.para='';guardar();voltar='enviar';mudouOc=false;ir('recado');setTimeout(()=>{$('cPara').value='';$('cPara').focus()},350)}; // mesmo presente, outro nome
 $('bCriaLink').onclick=criarLink;if(SERVIDOR)$('priv').querySelector('span').textContent=FALA.privadoGuarda;
 
 /* --- abrir o link: quem recebe vê só o presente, e nada do que é dela neste aparelho é mexido --- */
@@ -1788,7 +1792,7 @@ $('bSegue').onclick=()=>{
     const a=!S.para.trim(),b=!S.de.trim();$('eNomes').textContent=a?FALA.faltaPara:FALA.faltaDe;$('eNomes').hidden=!(a||b);if(a||b){$(a?'cPara':'cDe').focus();return}
     if(!recado()){$('eMsg').hidden=false;$('cMsg').focus();return}
   }
-  if(atual==='pecas'){ligarSom();return ir('ver')}
+  if(atual==='pecas'){voltar=null;return ir('enviar')}
   if(voltar)return ir(atual==='ocasiao'&&mudouOc?'recado':voltar); // ocasião nova, mensagens novas: passa pela etiqueta
   ir(PASSOS[PASSOS.indexOf(atual)+1]);
 };
@@ -1844,7 +1848,7 @@ document.addEventListener('visibilitychange',()=>{if(ac&&document.hidden)ac.susp
 /* ================= quem recebe: a festa ================= */
 function terminar(){
   const f=J;f.fim=true;enquadrar();sujo=true;$('dica').hidden=true;brilhos.push({t:performance.now()+250,p:f.q.pecas,g:f.fixo});tocarFesta();
-  $('fimTit').textContent=titulo();$('fimImg').src=S.foto;$('recado').textContent=recado();$('recado').className=recado().length>130?'longo':'';$('assina').textContent=S.de.trim();$('fimObj').src=url(S.oc==='meu'?'oc-meu':'oc-'+S.oc);{const c=$('fimCost'),x=c.getContext('2d');c.width=J.W;c.height=J.H;x.lineWidth=2.2;x.strokeStyle='#1a0e08aa';f.q.pecas.forEach(p=>x.stroke(p.forma));x.translate(1.4,1.4);x.strokeStyle='#ffffff66';f.q.pecas.forEach(p=>x.stroke(p.forma))}$('fimP').textContent=FALA.montou(f.n,tempoFalado(f.tempo));
+  $('fimTit').textContent=titulo();$('fimImg').src=S.foto;$('recado').textContent=recado();$('recado').className=recado().length>130?'longo':'';$('assina').textContent=S.de.trim();$('fimObj').src=url(S.oc==='meu'?'oc-meu':'oc-'+S.oc);{const c=$('fimCost'),x=c.getContext('2d');c.width=J.W;c.height=J.H;x.lineWidth=2.2;x.strokeStyle='#1a0e08aa';f.q.pecas.forEach(p=>x.stroke(p.forma));x.translate(1.4,1.4);x.strokeStyle='#ffffff66';f.q.pecas.forEach(p=>x.stroke(p.forma))}$('fimP').textContent=f.pulou?'':FALA.montou(f.n,tempoFalado(f.tempo));$('bDeNovo').textContent=f.pulou?FALA.montarAgora:FALA.montarDeNovo;
   depois(1100,()=>{if(J!==f)return;$('faixa').hidden=false;$('fim').hidden=false;$('fim').scrollTop=0;$('fimTit').focus({preventScroll:true});$('jogo').hidden=true;document.body.classList.add('fimcena');if(cena.E)cena.festa();else festa($('festaT'),26,14000,true)});
 }
 

@@ -1,6 +1,6 @@
 /* Guarda o app no aparelho para abrir sem internet. Gerado por fontes/junta.py: não editar aqui.
    Com internet a página nova sempre ganha; a guardada só entra se a rede falhar ou demorar. */
-const APP='presapp-app-4d4983cf1b53',FOTOS='presapp-fotos-e3b0c44298fc',BASE=['./','manifest.webmanifest'],ICONES=['icones/icone-192.png','icones/icone-512.png','icones/mascara-512.png','icones/apple-180.png'];
+const APP='presapp-app-96ca83170177',FOTOS='presapp-fotos-e3b0c44298fc',BASE=['./','manifest.webmanifest'],ICONES=['icones/icone-192.png','icones/icone-512.png','icones/mascara-512.png','icones/apple-180.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(APP).then(c=>c.addAll(BASE.map(u=>new Request(u,{cache:'reload'}))).then(()=>Promise.all(ICONES.map(u=>c.add(u).catch(()=>{}))))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(l=>Promise.all(l.filter(k=>k.startsWith('presapp-')&&k!==APP&&k!==FOTOS).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 const boa=r=>r&&r.ok&&r.type==='basic'&&!r.redirected;
