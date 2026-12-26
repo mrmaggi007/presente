@@ -156,7 +156,7 @@ body.digita #bPresente{position:absolute}
 [data-mad=clara] .chama{outline-color:#8a3d10;animation-name:chamaC}@keyframes chamaC{0%,100%{outline-color:#8a3d1000}35%,65%{outline-color:#8a3d10}}
 html .papel[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--bt),0 1px 0 #e6d9bd,0 2px 0 #cfbb92,1px 4px 3px #0007,4px 10px 16px -2px #0007}
 
-.meu{display:block;border-radius:9px;margin-top:18px}
+.meu{display:block;border-radius:9px;margin-top:34px}
 .meu>button{width:100%;display:flex;gap:10px;align-items:center;text-align:left;padding:8px 16px 8px 6px;min-height:96px;border-radius:9px}
 .meu>button img{width:104px;height:96px;object-fit:contain;margin:-12px 0 -8px;transition:transform .5s var(--mola)}.meu>button:active img{transform:translateY(4px)}
 .meu>button b{font:400 23px/1.15 var(--tit);display:block}.meu>button span span{font-size:16px;color:var(--tinta2);line-height:1.3;display:block;margin-top:3px}
@@ -362,6 +362,8 @@ dialog .pilha{margin-top:22px;padding-bottom:6px}
       <h1 tabindex="-1" data-t="h1Oc"></h1>
       <p class="expl" data-t="explOc"></p>
       <div class="inicio"><button class="txt" id="bPresIni" hidden></button><button class="txt" id="bGuardaIni" hidden data-t="guardaIni"></button></div>
+      <nav class="atalhos" id="atalhos" data-ta="gruposOc"></nav>
+      <div id="grupos"></div>
       <div class="meu papel" id="meu">
         <button id="bMeu" aria-expanded="false"><img id="seloMeu" alt=""><span><b data-t="criarMeu"></b><span><span data-t="criarMeuSub"></span></span></span></button>
         <div class="dentro" id="meuDentro" hidden>
@@ -371,8 +373,6 @@ dialog .pilha{margin-top:22px;padding-bottom:6px}
           <h3 data-t="corPapel"></h3><div class="cores" id="corMeu"></div>
         </div>
       </div>
-      <nav class="atalhos" id="atalhos" data-ta="gruposOc"></nav>
-      <div id="grupos"></div>
     </section>
     <section class="passo" data-p="foto" hidden>
       <h1 tabindex="-1" data-t="h1Foto"></h1>
@@ -677,7 +677,7 @@ voltarPasso:'Voltar um passo',etapas:'Etapas do presente',h1Foto:'Agora, a foto'
 h1Oc:'Transforme uma foto em presente',explOc:'Quem recebe abre a caixa, lê o seu recado e, se quiser, monta a foto. Comece pela ocasião.',
 prontas:(id,n)=>{const e={conquistar:'para conquistar alguém',teamo:'para dizer te amo',lembrei:'para quem você lembrou',obrigado:'para agradecer',parabens:'para dar os parabéns',melhoras:'para desejar melhoras',boasorte:'para desejar boa sorte',desculpas:'para pedir desculpas',bodas:'de bodas ou namoro',natal:'de Natal',anonovo:'de Ano Novo',pascoa:'de Páscoa'}[id];return id==='meu'?'Ou use uma foto pronta':'Ou use uma foto pronta '+(e||'de '+(n.startsWith('Dia')?n:n[0].toLowerCase()+n.slice(1)))},
 verMais:'Ver mais fotos',prontaErro:'Não consegui trazer esta foto',prontaErroT:'Veja a conexão e tente de novo, ou escolha outra foto.',
-faltaPasso:{ocasiao:'Primeiro, escolha a ocasião do presente.',foto:'Antes, escolha a foto que vai virar quebra-cabeça.',recado:'Antes, escreva os nomes e o recado na etiqueta.'},prontoSegue:b=>'Tudo certo aqui. Toque em "'+b+'".',toqueVer:'Seu presente está pronto. Toque para ver como vai chegar.',irPresente:'Presente: mostrar o que falta fazer',criarMeu:'Criar o meu',criarMeuSub:'Você inventa o título e escolhe o visual',tituloPres:'Título do presente',tituloEx:'Ex.: Nossa primeira viagem',tituloFalta:'Escreva um título para continuar.',visual:'Visual',corPapel:'Cor do papel e da fita',gruposOc:'Grupos de ocasiões',
+faltaPasso:{ocasiao:'Primeiro, escolha a ocasião do presente.',foto:'Antes, escolha a foto que vai virar quebra-cabeça.',recado:'Antes, escreva os nomes e o recado na etiqueta.'},prontoSegue:b=>'Tudo certo aqui. Toque em "'+b+'".',toqueVer:'Seu presente está pronto. Toque para ver como vai chegar.',irPresente:'Presente: mostrar o que falta fazer',criarMeu:'Criar o meu',criarMeuSub:'Não achou a sua ocasião? Invente o título',tituloPres:'Título do presente',tituloEx:'Ex.: Nossa primeira viagem',tituloFalta:'Escreva um título para continuar.',visual:'Visual',corPapel:'Cor do papel e da fita',gruposOc:'Grupos de ocasiões',
 h1Quem:'Para quem é?',nomeQuem:'Nome de quem recebe',nomeQuemEx:'Ex.: Ana, Vó Lurdes',seuNome:'Seu nome',seuNomeEx:'Como a pessoa conhece você',escolhaRecado:'Escolha o recado',escolhaLetra:'Escolha a letra',seuRecado:'O seu recado',seuRecadoEx:'Escreva como você falaria',recadoFalta:'Escreva o recado ou escolha um dos prontos.',
 h1Pecas:'Quantas peças?',previaAria:'A sua foto recortada em peças',papelPres:'Papel de presente',
 h1Pronto:'O presente está pronto',vaiChegar:'A caixa que a pessoa vai abrir:',notaB:'Ainda não dá para enviar foto sua.',nota:' Troque por uma foto do app e mande agora. O resto do presente fica como está.',zap:'Mandar no WhatsApp (em breve)',querMudar:'Quer mudar alguma coisa?',verChegar:'Ver como vai chegar',fazerOutro:'Fazer outro presente',
@@ -759,7 +759,7 @@ voltarPasso:'Back one step',etapas:'Gift steps',h1Foto:'Now, the photo',explFoto
 h1Oc:'Turn a photo into a gift',explOc:'They open the box, read your message and, if they like, piece the photo together. Start with the occasion.',
 prontas:(id,n)=>id==='meu'?'Or use a ready-made photo':'Or use a ready-made photo: '+n,
 verMais:'See more photos',prontaErro:'I could not get this photo',prontaErroT:'Check your connection and try again, or pick another photo.',
-faltaPasso:{ocasiao:'First, pick the occasion for the gift.',foto:'First, pick the photo that will become the puzzle.',recado:'First, write the names and the message on the tag.'},prontoSegue:b=>'All set here. Tap "'+b+'".',toqueVer:'Your gift is ready. Tap to see how it arrives.',irPresente:'Gift: show what is left to do',criarMeu:'Make my own',criarMeuSub:'You write the title and choose the look',tituloPres:'Gift title',tituloEx:'E.g. Our first trip',tituloFalta:'Write a title to continue.',visual:'Look',corPapel:'Paper and ribbon color',gruposOc:'Occasion groups',
+faltaPasso:{ocasiao:'First, pick the occasion for the gift.',foto:'First, pick the photo that will become the puzzle.',recado:'First, write the names and the message on the tag.'},prontoSegue:b=>'All set here. Tap "'+b+'".',toqueVer:'Your gift is ready. Tap to see how it arrives.',irPresente:'Gift: show what is left to do',criarMeu:'Make my own',criarMeuSub:'Can’t find your occasion? Write your own title',tituloPres:'Gift title',tituloEx:'E.g. Our first trip',tituloFalta:'Write a title to continue.',visual:'Look',corPapel:'Paper and ribbon color',gruposOc:'Occasion groups',
 h1Quem:'Who is it for?',nomeQuem:'Their name',nomeQuemEx:'E.g. Anna, Grandma Rose',seuNome:'Your name',seuNomeEx:'The name they call you',escolhaRecado:'Choose your message',escolhaLetra:'Choose the handwriting',seuRecado:'Your message',seuRecadoEx:'Write it the way you would say it',recadoFalta:'Write a message or choose one of ours.',
 h1Pecas:'How many pieces?',previaAria:'Your photo cut into pieces',papelPres:'Wrapping paper',
 h1Pronto:'Your gift is ready',vaiChegar:'The box they will open:',notaB:'You cannot send your own photo yet.',nota:' Swap it for a photo from the app and send it now. Everything else stays the same.',zap:'Send the gift (coming soon)',querMudar:'Want to change anything?',verChegar:'See how it arrives',fazerOutro:'Make another gift',
@@ -1752,7 +1752,7 @@ function montarOcasioes(){
 }
 function escolherOc(id){
   if(S.oc!==id){S.oc=id;mudouOc=true;if(S.msg>=0){S.msg=0;S.pag=0}if(id!=='meu'){S.vis=OC[id].vis;S.cor=VISUAIS[S.vis].cor}}
-  guardar();mostrarOc();vestir();rodape();if(id==='meu'&&!S.titulo)$('cTitulo').focus({preventScroll:true});
+  guardar();mostrarOc();vestir();rodape();if(id==='meu'&&!S.titulo){$('cTitulo').focus({preventScroll:true});verTitulo()}
 }
 function mostrarOc(){
   document.querySelectorAll('.oc').forEach(b=>b.setAttribute('aria-pressed',b.dataset.oc===S.oc));
@@ -1971,6 +1971,9 @@ if(window.visualViewport)visualViewport.addEventListener('resize',digita);addEve
 
 // Só para os testes automáticos: onde cada peça está na tela e para onde vai.
 window.__teste=()=>J&&{n:J.n,feitas:J.feitas,fim:J.fim,s:cam.s,tempo:J.tempo,cols:J.q.cols,pecas:J.q.pecas.map(p=>{const X=v=>(v+J.mundo.bx)*cam.s+cam.x,Y=v=>(v+J.mundo.by)*cam.s+cam.y,mx=p.x+J.q.pw/2,my=p.y+J.q.ph/2;return{id:p.id,fixo:!!p.g.fixo,grupo:J.grupos.indexOf(p.g),x:X(mx+p.g.x),y:Y(my+p.g.y),dx:X(mx),dy:Y(my)}})};
+
+function verTitulo(){setTimeout(()=>{const q=$('cTitulo').getBoundingClientRect(),h=document.querySelector('.atalhos').getBoundingClientRect().bottom;scrollBy({top:q.top-h-46,behavior:'instant'})},60)} // campo do titulo logo abaixo dos atalhos
+new MutationObserver(()=>{if(!$('eTitulo').hidden)verTitulo()}).observe($('eTitulo'),{attributes:true,attributeFilter:['hidden']});
 
 </script>
 <style>#dPorta input{width:100%;box-sizing:border-box;height:58px;margin-top:8px;font:700 24px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;text-align:center;text-transform:uppercase;border:2px solid #8f7a55;border-radius:7px;background:#fff;color:#2b2126}#dPorta input:focus{outline:3px solid #e8a11c;outline-offset:2px}#dPorta .erro{min-height:1.4em;margin:10px 0 0;color:#9b1226}#dPorta .erro:empty{visibility:hidden}#dPorta::backdrop{background:#140a05f2}#teste{position:relative;z-index:2;text-align:center;font-size:14px;margin:0;padding:8px 16px;color:#fff;background:#2b1a10}</style>
